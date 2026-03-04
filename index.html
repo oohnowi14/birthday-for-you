@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🤍</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(to bottom,#fceff9,#f8d7e3);
+    text-align:center;
+    color:#333;
+    overflow-x:hidden;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s ease;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+p{
+    max-width:600px;
+    line-height:1.8;
+    font-size:18px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff7eb3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#ff5fa2;
+}
+
+.cover{
+    background:#111;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="lagu-kamu.mp3" type="audio/mp3">
+</audio>
+
+<section class="cover show">
+    <h1>For The One Who Turns My World Soft 🤍</h1>
+    <button onclick="openPage()">Open This</button>
+</section>
+
+<section>
+    <h1>22 April</h1>
+    <p>
+        The day my favorite human was born.  
+        And somehow, the universe felt softer since then.
+    </p>
+</section>
+
+<section>
+    <h1>Our Story</h1>
+    <p>
+        It started with Pramuka.  
+        With quiet feelings.  
+        With time separating us —  
+        just to bring us back when we were ready.
+    </p>
+</section>
+
+<section>
+    <h1>Birthday Letter</h1>
+    <p>
+        You are calm in my chaos.  
+        You are home in human form.  
+        And today, I celebrate you —  
+        not just for being born,  
+        but for being mine.
+    </p>
+</section>
+
+<section>
+    <h1>With Love 🤍</h1>
+    <p>Your favorite person.</p>
+</section>
+
+<script>
+function openPage(){
+    document.querySelector(".cover").style.display="none";
+    document.getElementById("music").play();
+    showSections();
+}
+
+function showSections(){
+    const sections=document.querySelectorAll("section:not(.cover)");
+    sections.forEach((sec,index)=>{
+        setTimeout(()=>{
+            sec.classList.add("show");
+        }, index*500);
+    });
+}
+</script>
+
+</body>
+</html>
